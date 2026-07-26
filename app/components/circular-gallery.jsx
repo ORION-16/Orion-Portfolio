@@ -622,7 +622,9 @@ class Media {
     if (screen) this.screen = screen;
     if (viewport) this.viewport = viewport;
 
-    this.scale = this.screen.height / 1500;
+    const heightScale = this.screen.height / 1500;
+    const widthScale = (this.screen.width * 0.86) / 1466;
+    this.scale = Math.min(heightScale, widthScale);
     this.plane.scale.y =
       (this.viewport.height * (880 * this.scale)) / this.screen.height;
     this.plane.scale.x =

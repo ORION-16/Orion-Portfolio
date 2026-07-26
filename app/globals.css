@@ -790,7 +790,7 @@ a {
   line-height: 1.65;
 }
 
-.project-list {
+.project-list.project-stack {
   width: min(100% - 2 * var(--page-pad), 108rem);
   margin: 0 auto;
 }
@@ -802,8 +802,8 @@ a {
 
 .project-stack .project-card {
   position: relative;
-  height: 72vh;
-  min-height: 38rem;
+  height: auto;
+  min-height: clamp(38rem, 72svh, 46rem);
   margin: 0;
   padding: clamp(1.5rem, 4vw, 4rem);
   border: 1px solid var(--line);
@@ -821,7 +821,9 @@ a {
 .project-card-content {
   display: flex;
   width: 100%;
-  height: 100%;
+  min-height: calc(
+    clamp(38rem, 72svh, 46rem) - 2 * clamp(1.5rem, 4vw, 4rem)
+  );
   flex-direction: column;
 }
 
@@ -853,6 +855,7 @@ a {
 }
 
 .project-topline {
+  gap: 1rem;
   color: var(--muted);
   font-size: 0.68rem;
   letter-spacing: 0.14em;
@@ -863,12 +866,22 @@ a {
   color: var(--card-accent);
 }
 
+.project-topline span:last-child {
+  text-align: right;
+}
+
 .project-body {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
   gap: 4rem;
   align-items: end;
-  min-height: 46vh;
+  min-width: 0;
+  flex: 1;
+  padding: clamp(3.5rem, 8vh, 6rem) 0;
+}
+
+.project-body > * {
+  min-width: 0;
 }
 
 .project-body > div > p {
@@ -885,6 +898,7 @@ a {
   font-weight: 700;
   letter-spacing: -0.06em;
   line-height: 0.96;
+  overflow-wrap: anywhere;
 }
 
 .project-copy {
@@ -896,6 +910,7 @@ a {
 
 .tag-list {
   display: flex;
+  min-width: 0;
   flex-wrap: wrap;
   gap: 0.55rem;
 }
@@ -947,6 +962,7 @@ a {
 
 .project-actions {
   display: flex;
+  min-width: 0;
   flex: 0 0 auto;
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -999,7 +1015,7 @@ a {
 
 .other-projects-gallery {
   position: relative;
-  height: clamp(25rem, 54vh, 35rem);
+  height: clamp(23rem, 50svh, 33rem);
   margin-top: clamp(0.75rem, 2vh, 1.5rem);
 }
 
@@ -1555,6 +1571,25 @@ a {
   transform-style: preserve-3d;
 }
 
+@media (max-width: 1100px) {
+  .experience-card {
+    grid-column: 1 / 13;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skill-group {
+    grid-column: span 1;
+  }
+
+  .contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
   .site-header {
     justify-content: flex-start;
@@ -1621,7 +1656,7 @@ a {
   }
 
   .experience-card {
-    grid-column: 2 / 7;
+    grid-column: 1 / 7;
     grid-template-columns: 1fr;
   }
 
@@ -1641,6 +1676,7 @@ a {
   .project-body {
     grid-template-columns: 1fr;
     gap: 2rem;
+    padding: clamp(3rem, 7vh, 4.5rem) 0;
   }
 
   .other-projects-heading {
@@ -1683,12 +1719,13 @@ a {
     grid-column: span 1;
   }
 
-  .contact-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 600px) {
+  :root {
+    --page-pad: clamp(1rem, 5vw, 1.5rem);
+  }
+
   .black-hole-stage {
     width: 190vw;
   }
@@ -1738,6 +1775,8 @@ a {
 
   .manifesto {
     min-height: 100svh;
+    padding-top: 7rem;
+    padding-bottom: 7rem;
   }
 
   .manifesto > .section-index,
@@ -1767,21 +1806,29 @@ a {
   }
 
   .project-stack .project-card {
-    height: 76svh;
-    min-height: 34rem;
+    min-height: 0;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+  }
+
+  .project-card-content {
+    min-height: 35rem;
   }
 
   .project-body {
-    min-height: 50svh;
+    gap: 1.5rem;
+    padding: 2.75rem 0 2rem;
   }
 
   .project-body h3 {
-    font-size: clamp(3rem, 16vw, 5rem);
+    font-size: 2.75rem;
+    line-height: 0.92;
   }
 
   .project-footer {
-    align-items: flex-end;
-    gap: 1rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
   }
 
   .project-link,
@@ -1791,6 +1838,12 @@ a {
 
   .project-actions {
     justify-content: flex-start;
+  }
+
+  .project-link,
+  .project-status {
+    min-height: 2.75rem;
+    padding: 0.7rem 0.9rem;
   }
 
   .other-projects-heading .section-index,
@@ -1808,12 +1861,14 @@ a {
   }
 
   .other-projects-gallery {
-    height: 27rem;
+    height: clamp(18rem, 44svh, 23rem);
     margin-top: 0;
   }
 
   .education {
     min-height: auto;
+    padding-top: 7rem;
+    padding-bottom: 7rem;
   }
 
   .education-list article {
@@ -1834,6 +1889,11 @@ a {
     grid-template-columns: 1fr;
   }
 
+  .skills-section {
+    padding-top: 6rem;
+    padding-bottom: 7rem;
+  }
+
   .skill-group {
     grid-column: auto;
     min-height: auto;
@@ -1841,6 +1901,8 @@ a {
 
   .experience {
     min-height: auto;
+    padding-top: 7rem;
+    padding-bottom: 7rem;
   }
 
   .experience-card {
@@ -1856,10 +1918,75 @@ a {
     grid-template-columns: 1fr;
   }
 
+  .contact {
+    min-height: auto;
+    padding-top: 7rem;
+    padding-bottom: 2rem;
+  }
+
+  .contact-card {
+    min-height: 10.5rem;
+    padding: 1.25rem;
+  }
+
+  .contact-card > i {
+    top: 1.15rem;
+    right: 1.15rem;
+  }
+
   .contact footer {
-    margin-top: 8rem;
+    margin-top: 5rem;
     flex-direction: column;
     gap: 0.75rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-header nav {
+    gap: 0.9rem;
+  }
+
+  .hero h1 {
+    font-size: 3.5rem;
+  }
+
+  .hero h1 .hero-line:nth-child(2) > span {
+    font-size: 0.76em;
+  }
+
+  .project-topline {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .project-stack .scroll-stack-inner {
+    padding-bottom: 3rem;
+  }
+
+  .project-stack .project-card {
+    position: relative !important;
+    top: auto !important;
+    margin-bottom: 1rem !important;
+    transform: none !important;
+  }
+
+  .project-topline span:last-child {
+    text-align: left;
+  }
+
+  .project-body h3 {
+    font-size: 2.5rem;
+  }
+
+  .project-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .project-link,
+  .project-status {
+    width: 100%;
   }
 }
 

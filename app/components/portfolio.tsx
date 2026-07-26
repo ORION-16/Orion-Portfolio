@@ -718,7 +718,7 @@ export function Portfolio() {
           itemDistance={210}
           itemScale={0.02}
           itemStackDistance={24}
-          stackPosition="24"
+          stackPosition="72"
           scaleEndPosition="-18%"
           baseScale={0.92}
           scaleDuration={1.8}
