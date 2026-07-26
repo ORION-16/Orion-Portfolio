@@ -17,6 +17,25 @@ const DEFAULT_FONT = "bold 30px Figtree";
 const DEFAULT_FONT_URL =
   "https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap";
 
+/**
+ * @typedef {Object} GalleryProjectCard
+ * @property {string} index
+ * @property {string} title
+ * @property {string} type
+ * @property {string} copy
+ * @property {string[]} stack
+ * @property {string} [accent]
+ * @property {string} [glow]
+ */
+
+/**
+ * @typedef {Object} GalleryItem
+ * @property {string} text
+ * @property {string} [image]
+ * @property {string} [link]
+ * @property {GalleryProjectCard} [card]
+ */
+
 function debounce(func, wait) {
   let timeout;
   return function debounced(...args) {
@@ -861,13 +880,25 @@ class GalleryApp {
   }
 }
 
+/**
+ * @param {{
+ *   items?: GalleryItem[],
+ *   bend?: number,
+ *   textColor?: string,
+ *   borderRadius?: number,
+ *   font?: string,
+ *   fontUrl?: string,
+ *   scrollSpeed?: number,
+ *   scrollEase?: number
+ * }} props
+ */
 export default function CircularGallery({
-  items,
+  items = [],
   bend = 3,
   textColor = "#ffffff",
   borderRadius = 0.05,
   font = DEFAULT_FONT,
-  fontUrl,
+  fontUrl = undefined,
   scrollSpeed = 2,
   scrollEase = 0.05,
 }) {
