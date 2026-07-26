@@ -10,6 +10,10 @@ const CosmicCanvas = dynamic(
   { ssr: false },
 );
 
+const CircularGallery = dynamic(() => import("./circular-gallery"), {
+  ssr: false,
+});
+
 const projects = [
   {
     index: "01",
@@ -39,14 +43,73 @@ const projects = [
     accent: "cyan",
     href: "https://github.com/ORION-16/DRMS",
   },
+];
+
+const otherProjects = [
   {
-    index: "04",
-    title: "InfraTrack",
-    type: "Infrastructure · Mobile",
-    copy: "A Flutter and Node.js site-inspection system for infrastructure teams. Inspectors can review assigned tasks, capture photo evidence, and submit field reports through a connected mobile workflow.",
-    stack: ["Flutter", "Node.js", "MongoDB", "REST API"],
-    accent: "orange",
-    href: "https://github.com/ORION-16/InfraTrack",
+    text: "InfraTrack",
+    link: "https://github.com/ORION-16/InfraTrack",
+    card: {
+      index: "04",
+      title: "InfraTrack",
+      type: "Infrastructure · Mobile",
+      copy: "A connected site-inspection workflow for reviewing tasks, capturing field evidence, and submitting infrastructure reports.",
+      stack: ["Flutter", "Node.js", "MongoDB", "REST API"],
+      accent: "#f2a874",
+      glow: "rgba(242, 168, 116, 0.22)",
+    },
+  },
+  {
+    text: "Prompt Detection",
+    link: "https://github.com/ORION-16/malicious-prompt-detection",
+    card: {
+      index: "05",
+      title: "Prompt Detection",
+      type: "Machine Learning · Security",
+      copy: "A machine-learning classifier for identifying malicious prompts using TF-IDF features and a Random Forest model.",
+      stack: ["Python", "TF-IDF", "Random Forest", "Scikit-learn"],
+      accent: "#dfb092",
+      glow: "rgba(223, 176, 146, 0.22)",
+    },
+  },
+  {
+    text: "SecurePay",
+    link: "https://github.com/ORION-16/securepay",
+    card: {
+      index: "06",
+      title: "SecurePay",
+      type: "Fintech · Immersive Web",
+      copy: "A motion-rich fintech homepage with interactive payment flows, data-led product storytelling, and real-time 3D scenes.",
+      stack: ["React", "Three.js", "Framer Motion", "Lenis"],
+      accent: "#bef264",
+      glow: "rgba(190, 242, 100, 0.18)",
+    },
+  },
+  {
+    text: "CryptoDash",
+    link: "https://github.com/ORION-16/cryptodash",
+    card: {
+      index: "07",
+      title: "CryptoDash",
+      type: "Fintech · Dashboard",
+      copy: "A focused cryptocurrency dashboard for navigating market data, comparing assets, and reading price movement at a glance.",
+      stack: ["React 19", "Recharts", "React Router", "Vite"],
+      accent: "#f4e7d0",
+      glow: "rgba(244, 231, 208, 0.18)",
+    },
+  },
+  {
+    text: "NorthByte",
+    link: "https://github.com/ORION-16/NorthByte-demo",
+    card: {
+      index: "08",
+      title: "NorthByte",
+      type: "AI · Product Experience",
+      copy: "A TypeScript product demo combining generative AI, expressive motion, and a responsive application interface.",
+      stack: ["TypeScript", "React 19", "Gemini AI", "Motion"],
+      accent: "#f2a874",
+      glow: "rgba(242, 168, 116, 0.2)",
+    },
   },
 ];
 
@@ -716,6 +779,25 @@ export function Portfolio() {
             </ScrollStackItem>
           ))}
         </ScrollStack>
+
+        <div className="other-projects">
+          <div className="other-projects-heading">
+            <p className="section-index">More work</p>
+            <h3>Other projects.</h3>
+            <p>Interfaces, experiments, and applied systems.</p>
+          </div>
+          <div className="other-projects-gallery">
+            <CircularGallery
+              items={otherProjects}
+              bend={1.25}
+              textColor="#f5f1e9"
+              borderRadius={0.04}
+              font={'700 28px "Space Grotesk"'}
+              scrollSpeed={2.6}
+              scrollEase={0.07}
+            />
+          </div>
+        </div>
       </section>
 
       <section id="skills" className="skills-section section-grid">
